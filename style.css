@@ -1,0 +1,243 @@
+/* =========================
+   WEB&LOVE - IDENTITÉ VISUELLE
+========================= */
+
+:root {
+  --violet: #e3c46d; /* titre, bordures : or doux */
+  --violet-dark: #0f5e4d; /* cases, boutons : vert émeraude */
+  --violet-deep: #06201a; /* fond de page, texte du message */
+  --violet-light: #fbf7ee; /* fond de la fenêtre : crème */
+  --lavande: rgba(227, 196, 109, 0.15); /* cases verrouillées */
+  --mauve: #167a63; /* survol : émeraude plus clair */
+  --lilas: #f0e0b0; /* bordure de la fenêtre */
+  --rose-light: rgba(227, 196, 109, 0.25); /* survol des cases verrouillées */
+  --creme: #f8f1e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--creme);
+  background: var(--violet-deep);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10vh 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    #12503f 0%,
+    var(--violet-deep) 70%
+  );
+  z-index: -1;
+}
+
+/* TITRE */
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: 5px;
+  color: var(--violet);
+  margin-bottom: 15px;
+}
+
+h1 span {
+  color: var(--creme);
+}
+
+#accueil {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+/* BOUTON BOOST */
+
+#boost {
+  background: var(--violet-dark);
+  border: 2px solid var(--violet);
+  color: var(--violet);
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#phrase-boost {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--creme);
+  max-width: 400px;
+  margin: 20px auto 0 auto;
+  min-height: 4.5em;
+}
+
+/* CALENDRIER */
+
+#calendrier {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+/* CASES */
+
+.caseJour {
+  background: var(--violet-dark);
+  border: 2px solid var(--violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 12px;
+  color: var(--creme);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* CASES VERROUILLÉES */
+
+.verrouillage {
+  background: var(--lavande);
+  color: rgba(248, 241, 225, 0.45);
+  border-color: var(--lavande);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* FENÊTRE DES MESSAGES */
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 32, 26, 0.8);
+  backdrop-filter: blur(5px);
+  padding: 20px;
+}
+
+#modal.visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* CONTENU DE LA FENÊTRE */
+
+.box {
+  background: var(--violet-light);
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 20px;
+  border: 2px solid var(--lilas);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: apparition 0.3s ease;
+}
+
+#texte-message {
+  white-space: pre-line;
+  padding: 10px;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--violet-deep);
+  margin-bottom: 25px;
+}
+
+#messageFinal {
+  white-space: pre-line;
+  font-weight: bold;
+}
+
+#fermer {
+  background: var(--violet-dark);
+  color: var(--creme);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 601px) {
+  body {
+    padding: 40px 20px;
+  }
+
+  #calendrier {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+  }
+
+  .caseJour {
+    font-size: 1.6rem;
+    border-radius: 15px;
+  }
+
+  .box {
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 30px 15px;
+  }
+}
+
+@media (hover: hover) {
+  #boost:hover {
+    background: var(--violet);
+    color: var(--violet-dark);
+  }
+  .caseJour:hover {
+    transform: translateY(-6px);
+    background: var(--mauve);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  }
+  .verrouillage:hover {
+    transform: none;
+    background: var(--rose-light);
+  }
+  #fermer:hover {
+    background: var(--creme);
+    color: var(--violet-dark);
+    transform: scale(1.05);
+  }
+}
